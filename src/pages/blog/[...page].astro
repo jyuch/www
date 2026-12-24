@@ -1,0 +1,40 @@
+---
+import type { GetStaticPaths } from 'astro';
+import PostList from '../../components/PostList.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getSortedPosts } from '../../utils/posts';
+
+export const getStaticPaths = (async ({ paginate }) => {
+	const posts = await getSortedPosts();
+	return paginate(posts, { pageSize: 10 });
+}) satisfies GetStaticPaths;
+
+const { page } = Astro.props;
+---
+
+<BaseLayout title="Blog">
+	<div class="home">
+		<h1>Posts</h1>
+		<PostList posts={page.data} />
+	</div>
+
+	<nav class="post-navigation" slot="bottom">
+		<ul>
+			{
+				page.url.prev && (
+					<li>
+						<a href={page.url.prev} rel="prev">← Previous</a>
+					</li>
+				)
+			}
+			<li>Page {page.currentPage}</li>
+			{
+				page.url.next && (
+					<li>
+						<a href={page.url.next} rel="next">Next →</a>
+					</li>
+				)
+			}
+		</ul>
+	</nav>
+</BaseLayout>
