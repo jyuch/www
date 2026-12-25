@@ -4,7 +4,7 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 import { getDocs } from '../utils/docs';
 import { getSortedPosts } from '../utils/posts';
 
-// ブログとドキュメントの両方を、新しい順に配信する
+// Publish both blog posts and docs, newest first
 export async function GET(context: APIContext) {
 	const posts = (await getSortedPosts()).map(({ id, data }) => ({
 		title: data.title,
@@ -13,7 +13,7 @@ export async function GET(context: APIContext) {
 		categories: data.tags,
 		link: `/blog/posts/${id}/`,
 	}));
-	// ドキュメントは更新し続けるものなので、最終更新日を基準にする
+	// Docs are continuously updated, so use the last-updated date
 	const docs = (await getDocs()).map(({ id, data }) => ({
 		title: data.title,
 		description: data.description,

@@ -1,15 +1,15 @@
-// 404ページに表示するクイズの問題と、各選択肢の解説
+// Quiz question shown on the 404 page, with an explanation for each choice
 
 export interface Choice {
-	/** URLに使うID（/404/{id}/） */
+	/** ID used in the URL (/404/{id}/) */
 	id: string;
-	/** 選択肢の記号 */
+	/** Choice label */
 	label: string;
-	/** 選択肢の本文 */
+	/** Choice text */
 	text: string;
-	/** 対応するHTTPステータスコード */
+	/** Corresponding HTTP status code */
 	status: string;
-	/** 解説 */
+	/** Explanation */
 	explanation: string[];
 }
 

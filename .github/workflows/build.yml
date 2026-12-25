@@ -11,7 +11,7 @@ permissions:
   id-token: write
 
 env:
-  # 本番公開時に true に変更する
+  # Change to true when publishing to production
   ENABLE_GOOGLE_ANALYTICS: false
 
 jobs:

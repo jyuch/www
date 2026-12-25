@@ -5,9 +5,9 @@ import { defineConfig, envField, fontProviders } from 'astro/config';
 
 // https://astro.build/config
 export default defineConfig({
-	// 本番公開時は https://www.jyuch.dev に変更する（public/CNAMEも合わせて変更すること）
+	// Change to https://www.jyuch.dev when publishing to production (update public/CNAME as well)
 	site: 'https://test.jyuch.dev',
-	// 統合前のブログのURLからの転送
+	// Redirects from the old blog URLs (before the merge)
 	redirects: {
 		'/posts/[...slug]': '/blog/posts/[...slug]',
 		'/posts': '/blog/',
