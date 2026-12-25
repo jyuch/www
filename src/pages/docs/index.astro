@@ -3,12 +3,25 @@ import PostList from '../../components/PostList.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getDocs } from '../../utils/docs';
 
+// Group docs by their frontmatter `category`; categories are sorted by name, docs keep the newest-first order
 const docs = await getDocs();
+const categories = [...new Set(docs.map((doc) => doc.data.category))].sort((a, b) => a.localeCompare(b, 'ja'));
+const groups = categories.map((category) => ({
+	category,
+	docs: docs.filter((doc) => doc.data.category === category),
+}));
 ---
 
 <BaseLayout title="Docs">
 	<div class="home">
 		<h1>Articles</h1>
-		<PostList entries={docs} />
+		{
+			groups.map(({ category, docs }) => (
+				<section>
+					<h2>{category}</h2>
+					<PostList entries={docs} />
+				</section>
+			))
+		}
 	</div>
 </BaseLayout>

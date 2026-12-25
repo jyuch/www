@@ -29,6 +29,8 @@ const docs = defineCollection({
 	schema: z.object({
 		title: z.string(),
 		description: z.string(),
+		// Heading the doc is listed under on /docs/ (independent of its folder)
+		category: z.string(),
 		date: z.coerce.date(),
 		lastModified: z.coerce.date().optional(),
 		draft: z.boolean().default(false),

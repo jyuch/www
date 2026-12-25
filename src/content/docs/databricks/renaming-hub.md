@@ -1,6 +1,7 @@
 ---
 title: Databricks 名称変更ハブ
 description: Databricksは機能の名称変更が多く、旧名称の記事やドキュメントを読むと混乱することがよくあります。Delta Live TablesやVector Search、Genie Spacesなど名称が変わった機能を、変更日時・旧名称・新名称の一覧表にまとめ、公式ブログやリリースノートへのリンクも添えました。
+category: Databricks
 date: 2026-12-19
 lastModified: 2026-12-19
 tags:
