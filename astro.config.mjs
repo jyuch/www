@@ -11,8 +11,6 @@ export default defineConfig({
 	redirects: {
 		'/posts/[...slug]': '/blog/posts/[...slug]',
 		'/posts': '/blog/',
-		'/tags/[tag]': '/blog/tags/[tag]',
-		'/tags': '/blog/tags/',
 	},
 	integrations: [
 		sitemap({
@@ -21,7 +19,7 @@ export default defineConfig({
 				// Exclude the about page (not meant to be indexed), tag pages, paginated post listings (/blog/2/, ...) and 404 quiz explanations (/404/a/, ...)
 				return (
 					!pathname.startsWith('/about/') &&
-					!pathname.startsWith('/blog/tags/') &&
+					!pathname.startsWith('/tags/') &&
 					!/^\/blog\/\d+\/$/.test(pathname) &&
 					!pathname.startsWith('/404/')
 				);

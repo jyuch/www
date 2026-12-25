@@ -1,0 +1,14 @@
+---
+import Tag from '../../components/Tag.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getAllEntries } from '../../utils/entries';
+
+const tags = [...new Set((await getAllEntries()).flatMap((entry) => entry.data.tags))].sort();
+---
+
+<BaseLayout title="Tags">
+	<div class="home">
+		<h1>Tags</h1>
+		{tags.map((tag) => <Tag tag={tag} big />)}
+	</div>
+</BaseLayout>

@@ -2,6 +2,12 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
+// `tags:` may be left empty (null) in frontmatter
+const tags = z
+	.array(z.string())
+	.nullish()
+	.transform((tags) => tags ?? []);
+
 const posts = defineCollection({
 	// Load Markdown files in the `src/content/posts/` directory.
 	loader: glob({ base: './src/content/posts', pattern: '**/*.md' }),
@@ -13,16 +19,12 @@ const posts = defineCollection({
 		date: z.coerce.date(),
 		lastModified: z.coerce.date().optional(),
 		draft: z.boolean().default(false),
-		// `tags:` may be left empty (null) in frontmatter
-		tags: z
-			.array(z.string())
-			.nullish()
-			.transform((tags) => tags ?? []),
+		tags,
 	}),
 });
 
 const docs = defineCollection({
-	// `src/content/docs/databricks/foo.md` is published as `/databricks/foo/`
+	// `src/content/docs/databricks/foo.md` is published as `/docs/databricks/foo/`
 	loader: glob({ base: './src/content/docs', pattern: '**/*.md' }),
 	schema: z.object({
 		title: z.string(),
@@ -30,6 +32,7 @@ const docs = defineCollection({
 		date: z.coerce.date(),
 		lastModified: z.coerce.date().optional(),
 		draft: z.boolean().default(false),
+		tags,
 	}),
 });
 

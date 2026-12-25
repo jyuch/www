@@ -1,0 +1,29 @@
+---
+import type { GetStaticPaths } from 'astro';
+import PostList from '../../components/PostList.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getAllEntries, tagSlug } from '../../utils/entries';
+
+// Tags are shared by docs and blog posts
+export const getStaticPaths = (async () => {
+	const entries = await getAllEntries();
+	const tags = [...new Set(entries.flatMap((entry) => entry.data.tags))];
+	return tags.map((tag) => ({
+		params: { tag: tagSlug(tag) },
+		props: { tag, entries: entries.filter((entry) => entry.data.tags.includes(tag)) },
+	}));
+}) satisfies GetStaticPaths;
+
+const { tag, entries } = Astro.props;
+---
+
+<BaseLayout title={`Tagged “${tag}”`}>
+	<div class="home">
+		<h1>Tagged “{tag}”</h1>
+		<PostList entries={entries} showKind />
+	</div>
+
+	<div class="home" slot="bottom">
+		<p>See <a href="/tags/">all tags</a>.</p>
+	</div>
+</BaseLayout>

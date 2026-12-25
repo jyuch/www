@@ -1,7 +1,7 @@
 import rss from '@astrojs/rss';
 import type { APIContext } from 'astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
-import { getDocs } from '../utils/docs';
+import { docUpdated, docUrl, getDocs } from '../utils/docs';
 import { getSortedPosts } from '../utils/posts';
 
 // Publish both blog posts and docs, newest first
@@ -14,11 +14,12 @@ export async function GET(context: APIContext) {
 		link: `/blog/posts/${id}/`,
 	}));
 	// Docs are continuously updated, so use the last-updated date
-	const docs = (await getDocs()).map(({ id, data }) => ({
-		title: data.title,
-		description: data.description,
-		pubDate: data.lastModified ?? data.date,
-		link: `/${id}/`,
+	const docs = (await getDocs()).map((doc) => ({
+		title: doc.data.title,
+		description: doc.data.description,
+		pubDate: docUpdated(doc),
+		categories: doc.data.tags,
+		link: docUrl(doc),
 	}));
 
 	return rss({

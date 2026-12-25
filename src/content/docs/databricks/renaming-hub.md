@@ -10,7 +10,7 @@ tags:
 
 ## はじめに
 
-特に需要は無いと思いますが、Databricksの名称が変わった機能を一覧でまとめておこうという内容です。
+Databricksで名称が変わった機能の一覧です。新しい名称変更があれば随時追記します。
 
 ## 名称変更
 
@@ -41,5 +41,3 @@ tags:
 [^11]: [Unity Gateway: Governance Layer for Agentic AI](https://www.databricks.com/blog/ai-gateway-governance-layer-agentic-ai)
 [^12]: [Introducing Unity Ontology: the open, governed context layer for enterprise AI](https://www.databricks.com/blog/introducing-unity-ontology-open-governed-context-layer-enterprise-ai)
 [^13]: [リリースノート（2026年12月）](https://docs.databricks.com/aws/en/release-notes/product/2026/december#genie-ontology-is-now-unity-ontology)
-
-おわり

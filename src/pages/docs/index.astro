@@ -1,0 +1,14 @@
+---
+import PostList from '../../components/PostList.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getDocs } from '../../utils/docs';
+
+const docs = await getDocs();
+---
+
+<BaseLayout title="Docs">
+	<div class="home">
+		<h1>Articles</h1>
+		<PostList entries={docs} />
+	</div>
+</BaseLayout>

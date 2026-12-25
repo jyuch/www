@@ -1,9 +1,17 @@
 ---
+import PostList from '../components/PostList.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { getAllEntries } from '../utils/entries';
+
+const RECENT_COUNT = 10;
+
+// Docs and blog posts mixed together, newest first
+const entries = (await getAllEntries()).slice(0, RECENT_COUNT);
 ---
 
 <BaseLayout>
 	<div class="home">
-		{/* TODO: List the docs here */}
+		<h1>Recent</h1>
+		<PostList entries={entries} showKind />
 	</div>
 </BaseLayout>

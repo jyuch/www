@@ -1,5 +1,5 @@
 ---
-import { tagSlug } from '../utils/posts';
+import { tagSlug } from '../utils/entries';
 
 interface Props {
 	tag: string;
@@ -9,7 +9,7 @@ interface Props {
 const { tag, big = false } = Astro.props;
 ---
 
-<a href={`/blog/tags/${tagSlug(tag)}/`} class:list={['tag', { 'is-big': big }]}>{tag}</a>
+<a href={`/tags/${tagSlug(tag)}/`} class:list={['tag', { 'is-big': big }]}>{tag}</a>
 
 <style>
 	.tag {

@@ -1,26 +1,36 @@
 ---
-import type { CollectionEntry } from 'astro:content';
+import { docUpdated, docUrl } from '../utils/docs';
+import type { Entry } from '../utils/entries';
 import FormattedDate from './FormattedDate.astro';
 import Tag from './Tag.astro';
 
 interface Props {
-	posts: CollectionEntry<'posts'>[];
+	entries: Entry[];
+	/** Show whether each entry is a doc or a blog post (for lists that mix both) */
+	showKind?: boolean;
 }
 
-const { posts } = Astro.props;
+const { entries, showKind = false } = Astro.props;
+
+const items = entries.map((entry) =>
+	entry.collection === 'docs'
+		? { kind: 'Docs', href: docUrl(entry), title: entry.data.title, date: docUpdated(entry), tags: entry.data.tags }
+		: { kind: 'Blog', href: `/blog/posts/${entry.id}/`, title: entry.data.title, date: entry.data.date, tags: entry.data.tags },
+);
 ---
 
 <ul class="postList">
 	{
-		posts.map((post) => (
+		items.map(({ kind, href, title, date, tags }) => (
 			<li>
-				<a href={`/blog/posts/${post.id}/`} class="postList-title">
-					<strong>{post.data.title}</strong>
+				{showKind && <span class="postList-kind">{kind}</span>}
+				<a href={href} class="postList-title">
+					<strong>{title}</strong>
 				</a>{' '}
 				<span class="postList-date">
-					<FormattedDate date={post.data.date} />
+					<FormattedDate date={date} />
 				</span>{' '}
-				{post.data.tags.map((tag) => <Tag tag={tag} />)}
+				{tags.map((tag) => <Tag tag={tag} />)}
 			</li>
 		))
 	}
@@ -30,6 +40,13 @@ const { posts } = Astro.props;
 	.postList {
 		list-style: none;
 		padding: 0;
+	}
+
+	.postList-kind {
+		display: inline-block;
+		min-width: 3em;
+		font-size: 0.8rem;
+		color: var(--darkgray);
 	}
 
 	.postList-date {
