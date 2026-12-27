@@ -29,9 +29,10 @@ export default defineConfig({
 		sitemap({
 			filter: (page) => {
 				const { pathname } = new URL(page);
-				// Exclude the about page (not meant to be indexed), tag pages, paginated post listings (/blog/2/, ...) and 404 quiz explanations (/404/a/, ...)
+				// Exclude the about page and search pages (not meant to be indexed), tag pages, paginated post listings (/blog/2/, ...) and 404 quiz explanations (/404/a/, ...)
 				return (
 					!pathname.startsWith('/about/') &&
+					!pathname.startsWith('/search/') &&
 					!pathname.startsWith('/tags/') &&
 					!/^\/blog\/\d+\/$/.test(pathname) &&
 					!pathname.startsWith('/404/')

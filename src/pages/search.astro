@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+// The index and the UI files under /pagefind/ are generated after `astro build` (see the build script in
+// package.json), so search does not work in `astro dev`. Use `npm run build` and `npm run preview` instead.
+---
+
+<BaseLayout title="Search" noindex>
+	<Fragment slot="head">
+		<link rel="stylesheet" href="/pagefind/pagefind-component-ui.css" />
+		<script is:inline type="module" src="/pagefind/pagefind-component-ui.js"></script>
+	</Fragment>
+
+	<div class="home search">
+		<h1>Search</h1>
+		<noscript><p>検索にはJavaScriptが必要です。</p></noscript>
+		<pagefind-input autofocus></pagefind-input>
+		<pagefind-summary></pagefind-summary>
+		<pagefind-results></pagefind-results>
+	</div>
+</BaseLayout>
+
+<style>
+	/* Pagefind components do not inherit the site styles; they are themed through these variables */
+	.search {
+		--pf-font: var(--noto-sans-font-family);
+		--pf-text: var(--darkgray);
+		--pf-border: var(--lightgray);
+		--pf-border-radius: 3px;
+		--pf-input-height: 44px;
+		--pf-summary-font-size: 0.875rem;
+		--pf-result-title-font-size: 1.05rem;
+		--pf-result-excerpt-font-size: 0.9rem;
+	}
+</style>

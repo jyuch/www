@@ -30,7 +30,7 @@ function escapeHtml(text: string): string {
 
 function renderCard(url: string, { title, description, image }: LinkCard): string {
 	return [
-		`<a class="link-card" href="${escapeHtml(url)}">`,
+		`<a class="link-card" data-pagefind-ignore href="${escapeHtml(url)}">`,
 		image
 			? `<img class="link-card-image" src="${escapeHtml(image)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`
 			: '',
