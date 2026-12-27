@@ -7,6 +7,8 @@ import { defineConfig, envField, fontProviders } from 'astro/config';
 export default defineConfig({
 	// Change to https://www.jyuch.dev when publishing to production (update public/CNAME as well)
 	site: 'https://test.jyuch.dev',
+	// GitHub Pages serves /foo/index.html at /foo/ and redirects /foo with a 301, so always generate URLs with a trailing slash
+	trailingSlash: 'always',
 	// Redirects from the old blog URLs (before the merge)
 	redirects: {
 		'/posts/[...slug]': '/blog/posts/[...slug]',
