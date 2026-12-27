@@ -16,7 +16,7 @@ PostgreSQL 18 がリリースされたので、ソースコードからビルド
 
 LLVMのサポートと、lz4・zstd圧縮のサポートを有効にしてビルドします。
 
-[Chapter 17. Installation from Source Code](https://www.postgresql.org/docs/18/installation.html)
+https://www.postgresql.org/docs/18/installation.html
 
 [PostgreSQLを野良ビルドしてローカルインストールしたい](/blog/posts/2021/build-pg-on-linux/)
 
