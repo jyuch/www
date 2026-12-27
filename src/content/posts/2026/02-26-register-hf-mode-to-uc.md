@@ -16,7 +16,7 @@ Databricksに最初から登録されている埋め込みモデルは英語の�
 
 ちなみにモデルを登録するだけなら以下のノートブックを使えば一発で登録できると思います。
 
-[🤗HFのモデルをUCに登録する君](/img/2026/02-26-register-hf-mode-to-uc/register-hf-model-to-uc.html)
+[🤗HFのモデルをUCに登録する君](/resources/blog/posts/2026/02-26-register-hf-mode-to-uc/register-hf-model-to-uc.html)
 
 ## 🤗HFのモデルをUCに登録する君
 
