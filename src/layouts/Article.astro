@@ -17,7 +17,7 @@ const { title, description, date, lastModified, tags = [] } = Astro.props;
 const showLastModified = lastModified !== undefined && lastModified.valueOf() !== date.valueOf();
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout title={title} description={description} ogType="article">
 	<article class="post">
 		<div class="post-header">
 			<h1 class="post-title">{title}</h1>

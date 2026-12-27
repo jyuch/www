@@ -8,15 +8,17 @@ interface Props {
 	description?: string;
 	/** Keep the page out of search results */
 	noindex?: boolean;
+	/** Open Graph type */
+	ogType?: 'website' | 'article';
 }
 
-const { title, description, noindex } = Astro.props;
+const { title, description, noindex, ogType } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="ja">
 	<head>
-		<BaseHead title={title} description={description} noindex={noindex} />
+		<BaseHead title={title} description={description} noindex={noindex} ogType={ogType} />
 	</head>
 	<body>
 		<Header />

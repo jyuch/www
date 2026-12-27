@@ -1,16 +1,19 @@
 ---
 import { ENABLE_GOOGLE_ANALYTICS } from 'astro:env/server';
 import '../styles/global.css';
-import { GOOGLE_ANALYTICS_ID, IS_PRODUCTION, SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import { GOOGLE_ANALYTICS_ID, IS_PRODUCTION, OG_IMAGE, SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 
 interface Props {
 	title?: string;
 	description?: string;
 	/** Keep the page out of search results */
 	noindex?: boolean;
+	/** Open Graph type */
+	ogType?: 'website' | 'article';
 }
 
-const { title, description = SITE_DESCRIPTION, noindex = false } = Astro.props;
+const { title, description = SITE_DESCRIPTION, noindex = false, ogType = 'website' } = Astro.props;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <meta charset="utf-8" />
@@ -23,6 +26,17 @@ const { title, description = SITE_DESCRIPTION, noindex = false } = Astro.props;
 
 <title>{title ? `${title} - ${SITE_TITLE}` : SITE_TITLE}</title>
 <meta name="description" content={description} />
+{/* The 404 page is served at arbitrary URLs, so pages with noindex do not declare their URL */}
+{!noindex && <link rel="canonical" href={canonicalUrl} />}
+
+{!noindex && <meta property="og:url" content={canonicalUrl} />}
+<meta property="og:title" content={title ?? SITE_TITLE} />
+<meta property="og:description" content={description} />
+<meta property="og:type" content={ogType} />
+<meta property="og:image" content={new URL(OG_IMAGE, Astro.site)} />
+<meta property="og:site_name" content={SITE_TITLE} />
+<meta property="og:locale" content="ja_JP" />
+<meta name="twitter:card" content="summary" />
 
 {
 	ENABLE_GOOGLE_ANALYTICS && (
