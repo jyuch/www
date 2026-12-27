@@ -11,8 +11,8 @@ permissions:
   id-token: write
 
 env:
-  # Change to true when publishing to production
-  ENABLE_GOOGLE_ANALYTICS: false
+  # Enabled for the production site
+  ENABLE_GOOGLE_ANALYTICS: true
 
 jobs:
   # Pushes to master do not go through ci.yml, so run the type check here as well
