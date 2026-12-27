@@ -11,6 +11,8 @@ export default defineConfig({
 	redirects: {
 		'/posts/[...slug]': '/blog/posts/[...slug]',
 		'/posts': '/blog/',
+		// Moved from posts to docs
+		'/posts/2026/12-19-databricks-renaming-hub': '/docs/databricks/renaming-hub/',
 	},
 	integrations: [
 		sitemap({
