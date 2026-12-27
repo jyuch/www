@@ -13,11 +13,11 @@ export async function getStaticPaths() {
 }
 
 const { post, prev, next } = Astro.props;
-const { title, description, date, tags } = post.data;
+const { title, description, date, lastModified, tags } = post.data;
 const { Content } = await render(post);
 ---
 
-<Article title={title} description={description} date={date} tags={tags}>
+<Article title={title} description={description} date={date} lastModified={lastModified} tags={tags}>
 	<Content />
 
 	<nav class="post-navigation" slot="bottom">
