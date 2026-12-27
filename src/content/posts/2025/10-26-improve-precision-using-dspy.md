@@ -280,6 +280,6 @@ if __name__ == "__main__":
 
 ギョームでLLMを使う場合はこの辺のサイクルを回せるようにしておくと後々のつらみポイントを軽減出来ると思うので、みなさんDatabricksと合わせて使ってみてはいかがでしょうか。（ステマその２）
 
-[jyuch / extract-receipt](https://github.com/jyuch/extract-receipt/tree/master)
+https://github.com/jyuch/extract-receipt
 
 おわり

@@ -1,7 +1,9 @@
 // @ts-check
 
+import { satteri } from '@astrojs/markdown-satteri';
 import sitemap from '@astrojs/sitemap';
 import { defineConfig, envField, fontProviders } from 'astro/config';
+import { linkCardPlugin, linkCardsFile } from './src/plugins/link-card.ts';
 
 // https://astro.build/config
 export default defineConfig({
@@ -17,6 +19,13 @@ export default defineConfig({
 		'/posts/2026/12-19-databricks-renaming-hub': '/docs/databricks/renaming-hub/',
 	},
 	integrations: [
+		{
+			name: 'link-card-watch',
+			hooks: {
+				// Restart the dev server when the card data changes
+				'astro:config:setup': ({ addWatchFile }) => addWatchFile(linkCardsFile),
+			},
+		},
 		sitemap({
 			filter: (page) => {
 				const { pathname } = new URL(page);
@@ -31,6 +40,7 @@ export default defineConfig({
 		}),
 	],
 	markdown: {
+		processor: satteri({ mdastPlugins: [linkCardPlugin()] }),
 		shikiConfig: {
 			theme: 'github-light',
 			langAlias: {

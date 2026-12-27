@@ -21,7 +21,7 @@ tags:
 
 ## 実装したMCP
 
-[badcompany-enterprise-mcp](https://github.com/jyuch/badcompany-enterprise-mcp)
+https://github.com/jyuch/badcompany-enterprise-mcp
 
 今回は簡略化した購買業務を遂行するためのMCPを実装しました。
 

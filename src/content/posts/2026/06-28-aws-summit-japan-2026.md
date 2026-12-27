@@ -47,6 +47,6 @@ Project Orionとして展示されていたものは[Context Ontology Accelerato
 
 すでにAWS Japanの方が記事を書いて下さっているようなので、そのうち触ってみたいですね。
 
-[オントロジーで AI に業務知識を渡す — AWS の OSS「Context Ontology Accelerator」を試してみた](https://zenn.dev/aws_japan/articles/context-ontology-accelerator-deploy)
+https://zenn.dev/aws_japan/articles/context-ontology-accelerator-deploy
 
 おわり

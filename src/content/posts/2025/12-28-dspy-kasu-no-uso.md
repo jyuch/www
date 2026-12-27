@@ -216,7 +216,7 @@ LLM as Judge自体をMIPROなりGEPAなりで最適化する手法もありま�
 
 ![カスの嘘をつかせるために28ドル掛かりました](./12-28-dspy-kasu-no-uso/コスト.png)
 
-[jyuch / dspy-kasu-no-uso](https://github.com/jyuch/dspy-kasu-no-uso)
+https://github.com/jyuch/dspy-kasu-no-uso
 
 おわり
 

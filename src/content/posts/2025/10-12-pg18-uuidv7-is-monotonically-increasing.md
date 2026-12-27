@@ -196,7 +196,7 @@ fn uuidv7_to_timestamp(uuidv7: &str) -> (i64, i64) {
 }
 ```
 
-[jyuch/pg-uuidv7-to-timestamp](https://github.com/jyuch/pg-uuidv7-to-timestamp)
+https://github.com/jyuch/pg-uuidv7-to-timestamp
 
 ## PostgreSQL 18 でのUUIDv7生成例
 

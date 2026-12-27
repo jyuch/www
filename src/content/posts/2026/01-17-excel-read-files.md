@@ -689,7 +689,7 @@ Pythonでロジックを書かなくてもいい感じにExcelファイルが読
 
 GAが待ち遠しい機能ですね。
 
-[jyuch / excel-read-files](https://github.com/jyuch/excel-read-files)
+https://github.com/jyuch/excel-read-files
 
 ## 余談
 

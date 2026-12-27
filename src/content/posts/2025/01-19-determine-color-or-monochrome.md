@@ -105,6 +105,6 @@ fn is_monochrome(img: &DynamicImage) -> f64 {
 
 結果が0よりも大きければカラー、0ならモノクロと判別出来ると思います。たぶん
 
-[is-monochrome](https://github.com/jyuch/is-monochrome)
+https://github.com/jyuch/is-monochrome
 
 おわり

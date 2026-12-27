@@ -11,7 +11,7 @@ tags:
 
 Rustとimage-rsを使ってjpeg画像などをAVIFフォーマットに変換して画像サイズを縮小するツールを作成したのでそれについてです。
 
-[cwebp](https://github.com/jyuch/cwebp)
+https://github.com/jyuch/cwebp
 
 自炊したスキャン画像があり、普段はPCで参照していたのでWindows標準の画像ビューワで見ていました。
 しかし、諸般の事情で手元のiPhoneでも見れたほうがいいよねってことで画像ファイルを本ごとにブラウザで見れるようにSSGを使ってHTMLに起こしました。

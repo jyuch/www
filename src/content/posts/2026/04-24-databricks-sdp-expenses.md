@@ -16,7 +16,7 @@ Databricksには[AI Functions](https://docs.databricks.com/aws/ja/large-language
 
 そこで、今回はボリュームに格納されたレシートから日時と金額を抽出してダッシュボードに表示するまでの処理をSpark Declarative Pipelinesで実装して、Declarative Automation Bundlesでデプロイできるようにしてみました。
 
-[jyuch/public-expenses](https://github.com/jyuch/public-expenses)
+https://github.com/jyuch/public-expenses
 
 ## パイプラインの実装
 

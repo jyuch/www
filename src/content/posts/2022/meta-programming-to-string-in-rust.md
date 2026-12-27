@@ -16,7 +16,7 @@ C#やScalaでは実行時に型情報が手に入るので、その型情報を�
 
 しかし、Rustはコンパイル後はマシン語になってしまうため、手続き型マクロを使用してコンパイルプロセスの途中に介入してコードをあれこれ生成します。
 
-[jyuch/tostring_rs](https://github.com/jyuch/tostring_rs)
+https://github.com/jyuch/tostring_rs
 
 ## ワークスペース構成
 

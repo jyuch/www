@@ -18,7 +18,7 @@ tags:
 
 とりあえずサクッとRustでマルチステージビルドを行うDockerfileを用意します。
 
-[jyuch/rust-multistage-build](https://github.com/jyuch/rust-multistage-build)
+https://github.com/jyuch/rust-multistage-build
 
 ```dockerfile
 FROM rust:1.65.0-bullseye AS builder

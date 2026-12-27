@@ -14,7 +14,7 @@ tags:
 
 というのは特に関係なく、なんとなく手持ちの知識で作れそうなのでアドブロッカーを自作しました。
 
-[advoid - DNS based AD blocker](https://github.com/jyuch/advoid)
+https://github.com/jyuch/advoid
 
 ## 動作原理
 
