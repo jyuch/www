@@ -1,4 +1,8 @@
 {
+	"https://aws.amazon.com/jp/data/context/": {
+		"title": "エージェント向けのビジネス知識を大規模に共有 - AWS Context - AWS",
+		"description": "AWS Context は、エージェントがお客様のビジネスの仕組みを理解できるように支援します。データがある場所でそのデータに接続し、エージェントや専門家の活用によってさらに賢くなります"
+	},
 	"https://github.com/jyuch/advoid": {
 		"image": "https://opengraph.githubassets.com/d73dfce5185ca77790517ac515e758ab319941a7bf0f29d42e05bc63c9f802e4/jyuch/advoid",
 		"title": "jyuch/advoid",
